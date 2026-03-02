@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Spotlight } from "@/components/ui/spotlight";
+import { SplineScene } from "@/components/ui/splite";
 
 export function Hero() {
   return (
@@ -30,7 +33,8 @@ export function Hero() {
 
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 md:px-6 pt-20">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          <div className="max-w-4xl mx-auto text-center lg:text-left">
           {/* Code Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -134,6 +138,30 @@ export function Hero() {
                 <div className="text-sm text-muted-foreground">{stat.label}</div>
               </motion.div>
             ))}
+          </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="w-full"
+          >
+            <Card className="w-full h-[420px] md:h-[520px] bg-black/[0.96] relative overflow-hidden border-primary/20">
+              <Spotlight
+                className="-top-40 left-0 md:left-40 md:-top-24"
+                fill="hsl(var(--primary))"
+              />
+
+              <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
+
+              <div className="relative z-[3] w-full h-full">
+                <SplineScene
+                  scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+                  className="w-full h-full"
+                />
+              </div>
+            </Card>
           </motion.div>
         </div>
       </div>

@@ -354,4 +354,28 @@
   .animate-spin-reverse {
     animation: spin 25s linear infinite reverse;
   }
-}
+
+  .animate-spotlight {
+    animation: spotlight 2s ease 0.75s 1 forwards;
+  }
+
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+
+  .loader {
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    border: 4px solid hsl(var(--border));
+    border-top-color: hsl(var(--primary));
+    animation: spin 0.9s linear infinite;
+  }
+ }

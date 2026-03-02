@@ -1,0 +1,324 @@
+================================================================================
+                    ADITYA "BENi" TRIPATHI - PORTFOLIO SUMMARY
+================================================================================
+
+Generated: January 28, 2026
+Website: Modern React/TypeScript portfolio with advanced animations and UI
+Technologies: Vite, React, TypeScript, Tailwind CSS, Framer Motion, shadcn/ui
+
+================================================================================
+                            PERSONAL INFORMATION
+================================================================================
+
+Name: Aditya "BENi" Tripathi
+Location: India
+Education: High school class of 2026
+Tagline: maker · builder · pilot of autonomous solutions
+
+Bio:
+I'm a technologist and maker from India, interested in how engineering can move 
+from ideas to real, usable impact. I enjoy working at the intersection of software, 
+hardware, and design where a concept turns into something people can actually use.
+
+I've worked on projects ranging from autonomous drones for reforestation to AI 
+models for early lung disease detection. Across these, my focus stays the same: 
+understand the problem deeply, design carefully, and build solutions that are 
+practical, scalable, and responsible.
+
+Current Focus: Building VibeCode, an AI-first cloud IDE, and continuing to develop 
+and lead technical projects through hackathons, competitions, and independent research.
+
+================================================================================
+                              TECHNICAL SKILLS
+================================================================================
+
+FULL-STACK DEVELOPMENT:
+- React
+- Node.js
+- Python
+- TypeScript
+
+AI & MACHINE LEARNING:
+- TensorFlow
+- OpenCV
+- LLMs
+- Computer Vision
+
+EMBEDDED & ROBOTICS:
+- Arduino
+- Raspberry Pi
+- ROS
+- PX4
+
+================================================================================
+                              FEATURED PROJECTS
+================================================================================
+
+1. HORN-BILL (Featured)
+   Category: Robotics
+   Tagline: Autonomous seed-dispersing drone for reforestation
+   Description: A UAV system designed to plant seeds in hard-to-reach areas, 
+               featuring terrain mapping, payload mechanics, and autonomous flight control.
+   Technologies: Drone, Embedded, PX4, Python
+   Co-creator: Prajesh Nair
+   GitHub: https://github.com/BENi-Aditya/hornbill
+   Video: https://youtu.be/Dli05LBOTP0
+   Media: 8 images and videos showing drone development and testing
+
+2. BLINDSIGHT (Featured)
+   Category: AI
+   Tagline: Wearable navigation device for visually impaired
+   Description: A Raspberry Pi-powered wearable that provides real-time audio 
+               feedback for obstacle detection and navigation assistance.
+   Technologies: OpenCV, Raspberry Pi, TTS, Python
+   GitHub: https://github.com/BENi-Aditya/blindsight
+   Video: https://youtu.be/8FhNYJAvp90
+   Media: 7 images showing device prototype and testing
+
+3. VITALSCAN
+   Category: AI
+   Tagline: AI-powered lung disease detection
+   Description: Deep learning model for early detection of lung diseases from 
+               X-ray images with high accuracy and fast inference.
+   Technologies: TensorFlow, CNN, Medical AI, Python
+   GitHub: https://github.com/BENi-Aditya/vitalscan
+   Video: https://youtu.be/_AQBNQMcyCo
+   Media: 5 medical imaging examples (FAQ's, Fracture, Landing Page, Pneumonia, TB)
+
+4. RESOIL / YAMUNA
+   Category: Social
+   Tagline: River and soil restoration initiative
+   Description: Environmental restoration project focused on river cleanup and 
+               soil rehabilitation using technology and community engagement.
+   Technologies: Environmental, Research, Impact
+   Co-creators: Prajesh Nair, Kalash Pandita, Prarthana Mehrotra
+   Video: https://youtu.be/m2wak1vr1J4
+   Media: 6 images showing environmental restoration work
+
+5. FARMLY AUTOMATE
+   Category: Robotics
+   Tagline: Smart irrigation automation system
+   Description: IoT-based farm automation with soil sensors, weather integration, 
+               and automated water management for optimal crop health.
+   Technologies: IoT, Arduino, Sensors, Dashboard
+   GitHub: https://github.com/BENi-Aditya/farmly
+   Video: https://youtu.be/hzM2Mhqll8w
+
+================================================================================
+                              STARTUP VENTURES
+================================================================================
+
+1. VIBECODE (Pre-revenue, Prototype)
+   Tagline: AI-first cloud IDE that helps developers go from prompt → code → deploy
+   Description: VibeCode is an AI-powered online IDE that helps developers move 
+               from ideas to working code. It includes an ideation panel for refining 
+               concepts and structuring solutions before implementation.
+   
+   Features:
+   - AI-powered code generation
+   - Instant deployments
+   - Real-time collaboration
+   
+   Everything runs in the browser no downloads or setup. Languages, dependencies, 
+   and modules are managed on the server, so users can focus purely on building. 
+   A dedicated teaching mode explains core programming concepts step by step, 
+   helping VibeCoders learn the logic behind the code, not just the syntax.
+   
+   Website: https://vibecode.org.in
+   GitHub: https://github.com/BENi-Aditya/VibeCode-MVP
+   Video: https://youtu.be/qky4DxjHTt4
+   Short: https://www.youtube.com/shorts/FM0iGzQLhxs
+
+2. WATCH-ALONG (Active, Beta)
+   Tagline: Lightweight synchronized watch platform for friends and study groups
+   Description: Watch movies and YouTube videos together, in real time. Everyone 
+               stays perfectly in sync—if one person pauses, it pauses for everyone.
+   
+   Features:
+   - Low-latency sync
+   - Built-in chat
+   - Easy room creation
+   
+   The experience goes beyond shared playback. Built-in video calling lets you 
+   see reactions as they happen, making remote watching feel closer to being 
+   in the same room. There's also a quiet bonus most people don't notice: 
+   it removes ads, keeping the focus on the content and the moment.
+   
+   Website: https://watch-along.vercel.app/
+   GitHub: https://github.com/BENi-Aditya/WatchAlong
+
+================================================================================
+                            ROBOTICS SHOWCASE
+================================================================================
+
+Personal Robot Builds Collection:
+- 12 robot videos showcasing builds from "sketchy prototypes to surprisingly capable bots"
+- Interactive video carousel with sound controls
+- Demonstrates progression in robotics skills and creativity
+- Each robot represents different challenges and learning experiences
+
+================================================================================
+                           ACHIEVEMENTS & AWARDS
+================================================================================
+
+QUICK STATS:
+- Top 10: WRO Nationals
+- 20+: Competition Awards
+- 2×: Science Captain
+
+INTERNATIONAL COMPETITIONS:
+1. Eurekathon 2025 International Hackathon - 3rd Position
+2. CS Base Hack4Health International Hackathon - Winner (twice)
+3. Hidden Leaf International Hackathon - 2nd Position
+4. Hackbro International Hackathon - 1st Position
+5. 2025 UNity Hacks International Hackathon - 1st Position
+6. International Student Bloomathon 2025 - 1st Position
+7. Hackfordge International Hackathon - 2nd Position
+8. HawkHacks International Hackathon - Winner
+
+NATIONAL COMPETITIONS:
+1. WRO Nationals - Golden Badge - Top-10
+2. WRO Regionals - 2nd Position
+3. Kshitij IIT-KGP National Aeromodelling Competition - Cleared Round 1
+4. Eureka IIT Bombay - Cleared Round 1
+5. ECell IIT Kanpur - Cleared Round 1
+6. Soarfest National Aeromodelling Competition - 2nd Position
+7. Sharda University National Hackathon - 4th Position (2025)
+8. Sharda University National Hackathon - 4th Position (2023)
+9. INFINITUS DPS-GZB - 2nd Position
+10. Vivo Ignite National Innovation Competition - Top 100 out of 1900
+11. AFS National Business Pitch Competition - 3rd Position
+
+SCHOOL ACHIEVEMENTS:
+1. Elected Science Captain - 2023
+2. Elected Science Captain - 2024
+3. Intraschool Innovation Month Seniors - 1st Position
+4. Intraschool Innovation Month Juniors - 2nd Position
+5. Intraclass Science Month - 2nd Position
+
+================================================================================
+                           CREDENTIALS & CERTIFICATIONS
+================================================================================
+
+INTERNSHIP EXPERIENCE:
+- Position: Full Stack Developer
+- Company: Defronix
+- Certificate: Available as PDF download
+- Skills: Full-stack web development, professional software engineering
+
+COURSE COMPLETION:
+- Course: Introduction to AI and Data Science
+- Institution: IIT Madras
+- Certificate: Available as image download
+- Skills: AI fundamentals, data science concepts, machine learning basics
+
+================================================================================
+                              CONTACT INFORMATION
+================================================================================
+
+PRIMARY CONTACT:
+- Email: aditya.tripathi.beni@gmail.com
+- LinkedIn: https://www.linkedin.com/in/aditya-tripathi-55371533b/
+
+SOCIAL PROFILES:
+- GitHub: https://github.com/BENi-Aditya
+- YouTube: https://www.youtube.com/@BENiTech-o8o/videos
+- LinkedIn: https://www.linkedin.com/in/aditya-tripathi-55371533b/
+
+CONNECTING:
+- Interested in working together? Send an email or message on LinkedIn
+- Open to collaborations and early testers for startup projects
+- Active in hackathons, competitions, and independent research
+
+================================================================================
+                              WEBSITE FEATURES
+================================================================================
+
+TECHNICAL IMPLEMENTATION:
+- Modern React/TypeScript application with Vite
+- Advanced animations using Framer Motion
+- Responsive design with Tailwind CSS
+- Component library: shadcn/ui
+- Interactive 3D carousels and video showcases
+- Dynamic cursor-reactive backgrounds
+- Glass morphism UI design
+- Optimized performance and loading
+
+SECTIONS INCLUDED:
+1. Hero - Personal introduction with animated elements
+2. About - Detailed background and skills showcase
+3. Startups - Interactive display of two pre-seed ventures
+4. Projects - 3D carousel of 5 major projects with media galleries
+5. Robots - Video showcase of 12 personal robot builds
+6. Achievements - Comprehensive awards and competitions listing
+7. Credentials - Internship and course certifications
+8. Contact - Multiple contact methods and social links
+
+MEDIA ASSETS:
+- Hornbill Project: 8 media files (images and GIFs)
+- BlindSight Project: 7 media files (images)
+- VitalScan Project: 5 medical imaging examples
+- ReSoil/Yamuna Project: 6 environmental restoration images
+- Robot Showcase: 12 demonstration videos
+- Certificates: 2 credential documents
+
+================================================================================
+                              PROJECT STATISTICS
+================================================================================
+
+TOTAL PROJECTS: 5 major featured projects
+CATEGORIES BREAKDOWN:
+- AI Projects: 2 (BlindSight, VitalScan)
+- Robotics Projects: 2 (Horn-Bill, Farmly Automate)
+- Social Impact: 1 (ReSoil/Yamuna)
+
+FEATURED PROJECTS: 2 (Horn-Bill, BlindSight)
+STARTUPS: 2 live pre-seed ventures (VibeCode, Watch-Along)
+ROBOT BUILDS: 12 personal projects showcased
+COMPETITION WINS: 20+ awards across international, national, and school levels
+
+================================================================================
+                            TECHNOLOGY STACK
+================================================================================
+
+FRONTEND:
+- React 18 with TypeScript
+- Vite build tool
+- Tailwind CSS for styling
+- Framer Motion for animations
+- Lucide React for icons
+
+UI COMPONENTS:
+- shadcn/ui component library
+- Glass morphism design system
+- Custom animated components
+- Responsive grid layouts
+
+DEPLOYMENT:
+- Optimized for production builds
+- Modern bundle splitting
+- Image optimization
+- Performance monitoring
+
+================================================================================
+                              CONCLUSION
+================================================================================
+
+This portfolio represents a comprehensive journey through technology innovation,
+from autonomous drones and AI healthcare solutions to educational platforms and 
+environmental initiatives. Each project demonstrates technical excellence combined 
+with real-world impact potential.
+
+The website itself showcases advanced frontend development skills with smooth 
+animations, interactive elements, and a modern design aesthetic that reflects 
+the cutting-edge nature of the work it presents.
+
+Current focus is on scaling VibeCode and Watch-Along while continuing to pursue 
+innovative projects at the intersection of AI, robotics, and social impact.
+
+================================================================================
+End of Portfolio Summary
+Total Content: 5 major projects, 2 startups, 12 robot builds, 20+ awards
+Website Sections: 8 comprehensive sections with rich media and interactions
+Technologies: Modern full-stack with AI/ML and embedded systems expertise
+================================================================================
