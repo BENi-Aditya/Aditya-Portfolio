@@ -41,7 +41,7 @@ const startups = [
       "VibeCode is an AI-powered online IDE that helps developers move from ideas to working code. It includes an ideation panel for refining concepts and structuring solutions before implementation.\n\nEverything runs in the browser no downloads or setup. Languages, dependencies, and modules are managed on the server, so users can focus purely on building. A dedicated teaching mode explains core programming concepts step by step, helping VibeCoders learn the logic behind the code, not just the syntax.",
     status: "Pre-revenue",
     stage: "Prototype",
-    website: "https://vibecode.org.in",
+    website: "https://vibecode.openbuilder.in",
     videoMain: "https://youtu.be/qky4DxjHTt4",
     videoShort: "https://www.youtube.com/shorts/FM0iGzQLhxs",
     github: "https://github.com/BENi-Aditya/VibeCode-MVP",
