@@ -14,6 +14,26 @@ function getGithubRepoPath(url: string) {
 
 const startups = [
   {
+    id: "openbuilder",
+    name: "OpenBuilder",
+    tagline: "Instagram for nerds — showcase your projects visually, connect with builders",
+    description:
+      "I'm building Instagram for nerds. OpenBuilder is a platform where student developers, hackers, founders, designers, and makers can showcase their projects through beautiful visual profiles, discover what others are building, find hackathon teammates, and connect with ambitious builders around the world. Instead of letting projects disappear inside GitHub repositories, OpenBuilder turns them into shareable stories with screenshots, demos, documentation, and progress updates, creating a community where building in public is the norm and great ideas can find collaborators, recognition, and opportunities.",
+    status: "Currently Building",
+    stage: "About to Launch",
+    website: "https://openbuilder.in",
+    videoMain: null,
+    videoShort: null,
+    github: "https://github.com/BENi-Aditya/Open-Builder-MVP",
+    features: [
+      { icon: Sparkles, text: "Beautiful project profiles" },
+      { icon: Users, text: "Find hackathon teammates" },
+      { icon: Rocket, text: "Build in public" },
+    ],
+    color: "primary",
+    image: "/og-image.png",
+  },
+  {
     id: "vibecode",
     name: "VibeCode",
     tagline: "AI-first cloud IDE that helps developers go from prompt → code → deploy",
@@ -84,7 +104,7 @@ export function Startups() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
           >
             <Rocket className="w-4 h-4 text-primary" />
-            <span className="text-sm font-mono text-primary">Two live Pre-Seed Projects</span>
+            <span className="text-sm font-mono text-primary">Three live Pre-Seed Projects</span>
           </motion.div>
           
           <h2 className="section-heading text-4xl md:text-5xl">
@@ -228,7 +248,21 @@ export function Startups() {
                         {startups[activeStartup].description}
                       </p>
 
-                      {startups[activeStartup].github && (
+                      {startups[activeStartup].image ? (
+                        <a
+                          href={startups[activeStartup].website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block mb-8 rounded-xl overflow-hidden border border-border/50 bg-muted/20 hover:border-primary/30 transition-colors"
+                        >
+                          <img
+                            src={startups[activeStartup].image}
+                            alt={`${startups[activeStartup].name} preview`}
+                            className="w-full h-auto"
+                            loading="lazy"
+                          />
+                        </a>
+                      ) : startups[activeStartup].github ? (
                         <a
                           href={startups[activeStartup].github!}
                           target="_blank"
@@ -242,7 +276,7 @@ export function Startups() {
                             loading="lazy"
                           />
                         </a>
-                      )}
+                      ) : null}
 
                       {/* Video Preview */}
                       {startups[activeStartup].videoMain && (

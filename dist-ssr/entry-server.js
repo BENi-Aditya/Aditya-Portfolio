@@ -4,7 +4,7 @@ import * as React from "react";
 import { useState, useEffect, lazy, Suspense, useRef, useMemo, useCallback } from "react";
 import * as ToastPrimitives from "@radix-ui/react-toast";
 import { cva } from "class-variance-authority";
-import { X, Github, Youtube, Linkedin, Menu, Mail, Heart, ArrowDown, MapPin, Calendar, Code2, Cpu, Rocket, Bot, ChevronLeft, ChevronRight, Volume2, VolumeX, Layers, Play, ArrowRight, Sparkles, Zap, Users, Globe, Trophy, Award, School, Medal, Star, Briefcase, FileText, ExternalLink, GraduationCap, Image } from "lucide-react";
+import { X, Github, Youtube, Linkedin, Menu, Mail, Heart, ArrowDown, MapPin, Calendar, Code2, Cpu, Rocket, Bot, ChevronLeft, ChevronRight, Volume2, VolumeX, Layers, Play, ArrowRight, Sparkles, Users, Zap, Globe, Trophy, Award, School, Medal, Star, Briefcase, FileText, ExternalLink, GraduationCap, Image } from "lucide-react";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useTheme } from "next-themes";
@@ -13,7 +13,7 @@ import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useLocation, Routes, Route } from "react-router-dom";
 import { StaticRouter } from "react-router-dom/server.mjs";
-import { motion, AnimatePresence, useMotionValue, useSpring, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView, useMotionValue, useSpring } from "framer-motion";
 import { Slot } from "@radix-ui/react-slot";
 const TOAST_LIMIT = 1;
 const TOAST_REMOVE_DELAY = 1e6;
@@ -498,6 +498,28 @@ const Button = React.forwardRef(
   }
 );
 Button.displayName = "Button";
+const Card = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("div", { ref, className: cn("rounded-lg border bg-card text-card-foreground shadow-sm", className), ...props }));
+Card.displayName = "Card";
+const CardHeader = React.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx("div", { ref, className: cn("flex flex-col space-y-1.5 p-6", className), ...props })
+);
+CardHeader.displayName = "CardHeader";
+const CardTitle = React.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx("h3", { ref, className: cn("text-2xl font-semibold leading-none tracking-tight", className), ...props })
+);
+CardTitle.displayName = "CardTitle";
+const CardDescription = React.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx("p", { ref, className: cn("text-sm text-muted-foreground", className), ...props })
+);
+CardDescription.displayName = "CardDescription";
+const CardContent = React.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx("div", { ref, className: cn("p-6 pt-0", className), ...props })
+);
+CardContent.displayName = "CardContent";
+const CardFooter = React.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx("div", { ref, className: cn("flex items-center p-6 pt-0", className), ...props })
+);
+CardFooter.displayName = "CardFooter";
 const Spotlight = ({ className, fill }) => {
   return /* @__PURE__ */ jsxs(
     "svg",
@@ -568,23 +590,6 @@ function SplineScene({ scene, className }) {
   );
 }
 function Hero() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springConfig = { damping: 25, stiffness: 150 };
-  const robotX = useSpring(mouseX, springConfig);
-  const robotY = useSpring(mouseY, springConfig);
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const { clientX, clientY } = e;
-      const { innerWidth, innerHeight } = window;
-      const xOffset = (clientX / innerWidth - 0.5) * 2;
-      const yOffset = (clientY / innerHeight - 0.5) * 2;
-      mouseX.set(xOffset * 30);
-      mouseY.set(yOffset * 30);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
   return /* @__PURE__ */ jsxs("section", { className: "relative min-h-screen flex items-center justify-center overflow-hidden", children: [
     /* @__PURE__ */ jsx("div", { className: "absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background/80" }),
     /* @__PURE__ */ jsx(
@@ -611,147 +616,149 @@ function Hero() {
         transition: { duration: 10, repeat: Infinity, ease: "easeInOut" }
       }
     ),
-    /* @__PURE__ */ jsxs(
-      motion.div,
-      {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        transition: { duration: 1, delay: 0.5 },
-        className: "absolute right-0 top-1/2 -translate-y-1/2 w-[50vw] h-[80vh] pointer-events-none z-[5] hidden lg:block",
-        style: { x: robotX, y: robotY },
-        children: [
-          /* @__PURE__ */ jsx(
-            Spotlight,
-            {
-              className: "-top-20 left-1/2 -translate-x-1/2",
-              fill: "hsl(var(--primary))"
-            }
-          ),
-          /* @__PURE__ */ jsx("div", { className: "w-full h-full", children: /* @__PURE__ */ jsx(
-            SplineScene,
-            {
-              scene: "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode",
-              className: "w-full h-full"
-            }
-          ) })
-        ]
-      }
-    ),
-    /* @__PURE__ */ jsx("div", { className: "container relative z-10 mx-auto px-4 md:px-6 pt-20 lg:pr-[35vw]", children: /* @__PURE__ */ jsxs("div", { className: "max-w-4xl mx-auto text-center", children: [
-      /* @__PURE__ */ jsxs(
+    /* @__PURE__ */ jsx("div", { className: "container relative z-10 mx-auto px-4 md:px-6 pt-20", children: /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center", children: [
+      /* @__PURE__ */ jsxs("div", { className: "max-w-4xl mx-auto text-center lg:text-left", children: [
+        /* @__PURE__ */ jsxs(
+          motion.div,
+          {
+            initial: { opacity: 0, y: 20 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 0.5 },
+            className: "inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-primary/20 mb-8",
+            children: [
+              /* @__PURE__ */ jsx(
+                motion.span,
+                {
+                  className: "w-2 h-2 rounded-full bg-primary",
+                  animate: { scale: [1, 1.5, 1], opacity: [1, 0.5, 1] },
+                  transition: { duration: 2, repeat: Infinity }
+                }
+              ),
+              /* @__PURE__ */ jsxs("code", { className: "text-sm font-mono text-muted-foreground", children: [
+                "building",
+                /* @__PURE__ */ jsx("span", { className: "text-primary", children: "(" }),
+                '"the future"',
+                /* @__PURE__ */ jsx("span", { className: "text-primary", children: ")" })
+              ] })
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxs(
+          motion.h1,
+          {
+            initial: { opacity: 0, y: 20 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 0.5, delay: 0.1 },
+            className: "text-4xl md:text-6xl lg:text-7xl font-bold mb-6",
+            children: [
+              /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "Aditya " }),
+              /* @__PURE__ */ jsx("span", { className: "gradient-text neon-text", children: '"BENi"' }),
+              /* @__PURE__ */ jsx("span", { className: "text-foreground", children: " Tripathi" })
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsx(
+          motion.p,
+          {
+            initial: { opacity: 0, y: 20 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 0.5, delay: 0.2 },
+            className: "text-xl md:text-2xl text-muted-foreground mb-4 font-mono",
+            children: "maker · builder · pilot of autonomous solutions"
+          }
+        ),
+        /* @__PURE__ */ jsx(
+          motion.p,
+          {
+            initial: { opacity: 0, y: 20 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 0.5, delay: 0.3 },
+            className: "text-lg text-muted-foreground/80 max-w-2xl mx-auto mb-10",
+            children: "Engineer specializing in AI, embedded systems, and product design. Winner of international hackathons and builder of autonomous reforestation drones."
+          }
+        ),
+        /* @__PURE__ */ jsxs(
+          motion.div,
+          {
+            initial: { opacity: 0, y: 20 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 0.5, delay: 0.4 },
+            className: "flex flex-col sm:flex-row items-center justify-center gap-4",
+            children: [
+              /* @__PURE__ */ jsx(Button, { variant: "glass", size: "lg", asChild: true, children: /* @__PURE__ */ jsxs("a", { href: "https://github.com/BENi-Aditya", target: "_blank", rel: "noopener noreferrer", children: [
+                /* @__PURE__ */ jsx(Github, { className: "w-4 h-4 mr-2" }),
+                "GitHub"
+              ] }) }),
+              /* @__PURE__ */ jsx(Button, { variant: "glass", size: "lg", asChild: true, children: /* @__PURE__ */ jsxs("a", { href: "https://www.youtube.com/@BENiTech-o8o/videos", target: "_blank", rel: "noopener noreferrer", children: [
+                /* @__PURE__ */ jsx(Youtube, { className: "w-4 h-4 mr-2" }),
+                "YouTube"
+              ] }) }),
+              /* @__PURE__ */ jsx(Button, { variant: "glass", size: "lg", asChild: true, children: /* @__PURE__ */ jsxs(
+                "a",
+                {
+                  href: "https://www.linkedin.com/in/aditya-tripathi-55371533b/",
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  children: [
+                    /* @__PURE__ */ jsx(Linkedin, { className: "w-4 h-4 mr-2" }),
+                    "LinkedIn"
+                  ]
+                }
+              ) })
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsx(
+          motion.div,
+          {
+            initial: { opacity: 0, y: 20 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 0.5, delay: 0.5 },
+            className: "flex flex-wrap items-stretch justify-center gap-6 mt-12 sm:mt-16 max-w-3xl mx-auto",
+            children: [
+              { value: "10+", label: "Projects" },
+              { value: "20+", label: "Awards" },
+              { value: "2", label: "Live Pre-Seed Projects" }
+            ].map((stat, i) => /* @__PURE__ */ jsxs(
+              motion.div,
+              {
+                className: "glass-card p-4 w-full sm:w-[220px]",
+                whileHover: { scale: 1.05, y: -5 },
+                transition: { type: "spring", stiffness: 300 },
+                children: [
+                  /* @__PURE__ */ jsx("div", { className: "text-2xl md:text-3xl font-bold font-mono text-primary", children: stat.value }),
+                  /* @__PURE__ */ jsx("div", { className: "text-sm text-muted-foreground", children: stat.label })
+                ]
+              },
+              i
+            ))
+          }
+        )
+      ] }),
+      /* @__PURE__ */ jsx(
         motion.div,
         {
           initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5 },
-          className: "inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-primary/20 mb-8",
-          children: [
+          transition: { duration: 0.5, delay: 0.25 },
+          className: "w-full",
+          children: /* @__PURE__ */ jsxs(Card, { className: "w-full h-[420px] md:h-[520px] bg-black/[0.96] relative overflow-hidden border-primary/20", children: [
             /* @__PURE__ */ jsx(
-              motion.span,
+              Spotlight,
               {
-                className: "w-2 h-2 rounded-full bg-primary",
-                animate: { scale: [1, 1.5, 1], opacity: [1, 0.5, 1] },
-                transition: { duration: 2, repeat: Infinity }
+                className: "-top-40 left-0 md:left-40 md:-top-24",
+                fill: "hsl(var(--primary))"
               }
             ),
-            /* @__PURE__ */ jsxs("code", { className: "text-sm font-mono text-muted-foreground", children: [
-              "building",
-              /* @__PURE__ */ jsx("span", { className: "text-primary", children: "(" }),
-              '"the future"',
-              /* @__PURE__ */ jsx("span", { className: "text-primary", children: ")" })
-            ] })
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsxs(
-        motion.h1,
-        {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay: 0.1 },
-          className: "text-4xl md:text-6xl lg:text-7xl font-bold mb-6",
-          children: [
-            /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "Aditya " }),
-            /* @__PURE__ */ jsx("span", { className: "gradient-text neon-text", children: '"BENi"' }),
-            /* @__PURE__ */ jsx("span", { className: "text-foreground", children: " Tripathi" })
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsx(
-        motion.p,
-        {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay: 0.2 },
-          className: "text-xl md:text-2xl text-muted-foreground mb-4 font-mono",
-          children: "maker · builder · pilot of autonomous solutions"
-        }
-      ),
-      /* @__PURE__ */ jsx(
-        motion.p,
-        {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay: 0.3 },
-          className: "text-lg text-muted-foreground/80 max-w-2xl mx-auto mb-10",
-          children: "Engineer specializing in AI, embedded systems, and product design. Winner of international hackathons and builder of autonomous reforestation drones."
-        }
-      ),
-      /* @__PURE__ */ jsxs(
-        motion.div,
-        {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay: 0.4 },
-          className: "flex flex-col sm:flex-row items-center justify-center gap-4",
-          children: [
-            /* @__PURE__ */ jsx(Button, { variant: "glass", size: "lg", asChild: true, children: /* @__PURE__ */ jsxs("a", { href: "https://github.com/BENi-Aditya", target: "_blank", rel: "noopener noreferrer", children: [
-              /* @__PURE__ */ jsx(Github, { className: "w-4 h-4 mr-2" }),
-              "GitHub"
-            ] }) }),
-            /* @__PURE__ */ jsx(Button, { variant: "glass", size: "lg", asChild: true, children: /* @__PURE__ */ jsxs("a", { href: "https://www.youtube.com/@BENiTech-o8o/videos", target: "_blank", rel: "noopener noreferrer", children: [
-              /* @__PURE__ */ jsx(Youtube, { className: "w-4 h-4 mr-2" }),
-              "YouTube"
-            ] }) }),
-            /* @__PURE__ */ jsx(Button, { variant: "glass", size: "lg", asChild: true, children: /* @__PURE__ */ jsxs(
-              "a",
+            /* @__PURE__ */ jsx("div", { className: "absolute inset-0 z-[2] pointer-events-none bg-gradient-to-br from-primary/10 via-transparent to-transparent" }),
+            /* @__PURE__ */ jsx("div", { className: "relative z-[3] w-full h-full", children: /* @__PURE__ */ jsx(
+              SplineScene,
               {
-                href: "https://www.linkedin.com/in/aditya-tripathi-55371533b/",
-                target: "_blank",
-                rel: "noopener noreferrer",
-                children: [
-                  /* @__PURE__ */ jsx(Linkedin, { className: "w-4 h-4 mr-2" }),
-                  "LinkedIn"
-                ]
+                scene: "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode",
+                className: "w-full h-full"
               }
             ) })
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsx(
-        motion.div,
-        {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay: 0.5 },
-          className: "flex flex-wrap items-stretch justify-center gap-6 mt-12 sm:mt-16 max-w-3xl mx-auto",
-          children: [
-            { value: "10+", label: "Projects" },
-            { value: "20+", label: "Awards" },
-            { value: "2", label: "Live Pre-Seed Projects" }
-          ].map((stat, i) => /* @__PURE__ */ jsxs(
-            motion.div,
-            {
-              className: "glass-card p-4 w-full sm:w-[220px]",
-              whileHover: { scale: 1.05, y: -5 },
-              transition: { type: "spring", stiffness: 300 },
-              children: [
-                /* @__PURE__ */ jsx("div", { className: "text-2xl md:text-3xl font-bold font-mono text-primary", children: stat.value }),
-                /* @__PURE__ */ jsx("div", { className: "text-sm text-muted-foreground", children: stat.label })
-              ]
-            },
-            i
-          ))
+          ] })
         }
       )
     ] }) }),
@@ -1494,6 +1501,25 @@ function getGithubRepoPath(url) {
 }
 const startups = [
   {
+    id: "openbuilder",
+    name: "OpenBuilder",
+    tagline: "Instagram for nerds — showcase your projects visually, connect with builders",
+    description: "I'm building Instagram for nerds. OpenBuilder is a platform where student developers, hackers, founders, designers, and makers can showcase their projects through beautiful visual profiles, discover what others are building, find hackathon teammates, and connect with ambitious builders around the world. Instead of letting projects disappear inside GitHub repositories, OpenBuilder turns them into shareable stories with screenshots, demos, documentation, and progress updates, creating a community where building in public is the norm and great ideas can find collaborators, recognition, and opportunities.",
+    status: "Currently Building",
+    stage: "About to Launch",
+    website: "https://openbuilder.in",
+    videoMain: null,
+    videoShort: null,
+    github: "https://github.com/BENi-Aditya/Open-Builder-MVP",
+    features: [
+      { icon: Sparkles, text: "Beautiful project profiles" },
+      { icon: Users, text: "Find hackathon teammates" },
+      { icon: Rocket, text: "Build in public" }
+    ],
+    color: "primary",
+    image: "/og-image.png"
+  },
+  {
     id: "vibecode",
     name: "VibeCode",
     tagline: "AI-first cloud IDE that helps developers go from prompt → code → deploy",
@@ -1557,7 +1583,7 @@ function Startups() {
                 className: "inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6",
                 children: [
                   /* @__PURE__ */ jsx(Rocket, { className: "w-4 h-4 text-primary" }),
-                  /* @__PURE__ */ jsx("span", { className: "text-sm font-mono text-primary", children: "Two live Pre-Seed Projects" })
+                  /* @__PURE__ */ jsx("span", { className: "text-sm font-mono text-primary", children: "Three live Pre-Seed Projects" })
                 ]
               }
             ),
@@ -1670,7 +1696,24 @@ function Startups() {
                 /* @__PURE__ */ jsxs("div", { className: "p-6 sm:p-8 lg:p-12 flex flex-col justify-between", children: [
                   /* @__PURE__ */ jsxs("div", { children: [
                     /* @__PURE__ */ jsx("p", { className: "text-muted-foreground mb-8 leading-relaxed text-lg whitespace-pre-line", children: startups[activeStartup].description }),
-                    startups[activeStartup].github && /* @__PURE__ */ jsx(
+                    startups[activeStartup].image ? /* @__PURE__ */ jsx(
+                      "a",
+                      {
+                        href: startups[activeStartup].website,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        className: "block mb-8 rounded-xl overflow-hidden border border-border/50 bg-muted/20 hover:border-primary/30 transition-colors",
+                        children: /* @__PURE__ */ jsx(
+                          "img",
+                          {
+                            src: startups[activeStartup].image,
+                            alt: `${startups[activeStartup].name} preview`,
+                            className: "w-full h-auto",
+                            loading: "lazy"
+                          }
+                        )
+                      }
+                    ) : startups[activeStartup].github ? /* @__PURE__ */ jsx(
                       "a",
                       {
                         href: startups[activeStartup].github,
@@ -1687,7 +1730,7 @@ function Startups() {
                           }
                         )
                       }
-                    ),
+                    ) : null,
                     startups[activeStartup].videoMain && /* @__PURE__ */ jsx(
                       motion.div,
                       {

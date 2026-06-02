@@ -124,7 +124,7 @@ EMBEDDED & ROBOTICS:
    A dedicated teaching mode explains core programming concepts step by step, 
    helping VibeCoders learn the logic behind the code, not just the syntax.
    
-   Website: https://vibecode.org.in
+   Website: https://vibecode.openbuilder.in
    GitHub: https://github.com/BENi-Aditya/VibeCode-MVP
    Video: https://youtu.be/qky4DxjHTt4
    Short: https://www.youtube.com/shorts/FM0iGzQLhxs
