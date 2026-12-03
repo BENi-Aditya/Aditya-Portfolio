@@ -25,6 +25,8 @@ const achievements = [
   {
     category: "National",
     items: [
+      { name: "IIT Bombay Techfest ZeroCode", position: "Winner" },
+      { name: "Gradient Rush Hackathon", position: "3rd Position" },
       { name: "WRO - Nationals", position: "Golden Badge - Top-10" },
       { name: "WRO - Regionals", position: "2nd Position" },
       { name: "Kshitij IIT-KGP National Aeromodelling Comp.", position: "Cleared Round 1" },
